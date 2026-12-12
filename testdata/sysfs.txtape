@@ -1,0 +1,76 @@
+#!txtape/v1
+
+A trimmed copy of /sys with two NVMe namespaces mirrored by md0 and one SATA
+disk. Its paths contain colons, and the links below block and dev/block climb
+out of their directory with "..".
+
+-- block/md0, type=symlink
+../devices/virtual/block/md0
+-- block/nvme0n1, type=symlink
+../devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1
+-- block/nvme1n1, type=symlink
+../devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1
+-- block/sda, type=symlink
+../devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda
+-- dev/block/259:0, type=symlink
+../../devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1
+-- dev/block/259:1, type=symlink
+../../devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1
+-- dev/block/8:0, type=symlink
+../../devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda
+-- dev/block/9:0, type=symlink
+../../devices/virtual/block/md0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/firmware_rev
+1B2QEXM7
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/model
+Example NVMe SSD 1TB
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/hwmon3/temp1_input
+38850
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/device, type=symlink
+../../nvme0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/holders/md0, type=symlink
+../../../../../../../virtual/block/md0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/queue/discard_max_bytes
+2199023255040
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/queue/rotational
+0
+-- devices/pci0000:00/0000:00:01.1/0000:01:00.0/nvme/nvme0/nvme0n1/size
+1953525168
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/model
+Example NVMe SSD 1TB
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/device, type=symlink
+../../nvme1
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/holders/md0, type=symlink
+../../../../../../../virtual/block/md0
+-- devices/pci0000:00/0000:00:01.2/0000:02:00.0/nvme/nvme1/nvme1n1/size
+1953525168
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/model
+Example SATA HDD
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/rev
+0001
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/device, type=symlink
+../../../1:0:0:0
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/logical_block_size
+512
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/physical_block_size
+4096
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/rotational
+1
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/scheduler
+none [mq-deadline] kyber bfq
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/queue/write_cache
+write back
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/sda3/holders/dm-2, type=symlink
+../../../../../../../../../../virtual/block/dm-2
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/sda3/partition
+3
+-- devices/pci0000:00/0000:00:1f.2/ata1/host1/target1:0:0/1:0:0:0/block/sda/size
+3907029168
+-- devices/virtual/block/dm-2/size
+104857600
+-- devices/virtual/block/md0/md/level
+raid1
+-- devices/virtual/block/md0/size
+1953260544
+-- devices/virtual/block/md0/slaves, type=dir
+-- firmware, type=dir, mode=0700

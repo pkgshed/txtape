@@ -1,0 +1,2 @@
+# Archive content must stay byte for byte, so never convert line endings.
+*.txtape -text

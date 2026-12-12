@@ -1,0 +1,14 @@
+#!txtape/v1 delimiter=~~~
+
+The default delimiter appears in SQL comments and in other archives, so this
+archive uses its own.
+
+~~~ schema.sql
+-- Devices known to the scanner.
+CREATE TABLE device (name TEXT PRIMARY KEY);
+~~~ inner.txtape
+#!txtape/v1
+-- hello.txt
+Hello from the inner archive.
+-- link, type=symlink
+hello.txt

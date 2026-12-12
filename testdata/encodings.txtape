@@ -1,0 +1,37 @@
+#!txtape/v1
+
+One entry for each encoding and attribute, as Format writes them.
+
+-- bin/pattern.b64, encoding=base64
+AAcOFRwjKjE4P0ZNVFtiaXB3foWMk5qhqK+2vcTL0tng5+71/AMKERgfJi00O0JJUFdeZWxzeoGI
+j5adpKuyuQ==
+-- bin/pattern.hex, encoding=hex
+00070e151c232a31383f464d545b626970777e858c939aa1a8afb6bdc4cbd2d9
+e0e7eef5fc030a11181f262d343b424950575e656c737a81888f969da4abb2b9
+-- bin/mbr.img, encoding=hexdump
+00000000  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+000001b0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 80 00  |................|
+000001c0  02 00 ee ff ff ff 01 00  00 00 ff ff ff ff 00 00  |................|
+000001d0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  |................|
+*
+000001f0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 55 aa  |..............U.|
+00000200
+-- bin/empty.img, encoding=hexdump
+-- scripts/run.sh, mode=0755
+#!/bin/sh
+exec ./probe "$@"
+-- status.json, final-newline=false
+{"status":"ok"}
+-- "notes/file with spaces, and a comma.txt"
+Quoted names may hold any character.
+-- notes/équipe.txt
+Unicode names need no quotes.
+-- notes/blank-lines.txt
+
+Blank lines belong to the content.
+
+-- empty.txt
+-- secrets, type=dir, mode=0700
+-- latest, type=symlink
+scripts/run.sh

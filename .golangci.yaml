@@ -1,0 +1,74 @@
+# $schema: https://golangci-lint.run/jsonschema/golangci.jsonschema.json
+---
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  # Keep the policy explicit when upgrading the pinned tool.
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - errorlint
+    - nilerr
+    - nolintlint
+    - dupl
+    - cyclop
+    - gocognit
+    - lll
+    - godoclint
+    - godot
+
+  settings:
+    dupl:
+      # Compare substantial blocks rather than small, idiomatic repetitions.
+      threshold: 50
+    cyclop:
+      # Flag functions with more than 10 independent control-flow paths.
+      max-complexity: 10
+    gocognit:
+      # Also flag deeply nested logic, even when its path count is modest.
+      min-complexity: 30
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+    lll:
+      line-length: 120
+      tab-width: 8
+    godoclint:
+      enable:
+        - pkg-doc
+        - single-pkg-doc
+        - start-with-name
+        - require-doc
+
+  exclusions:
+    # Nothing is generated here yet; keep generated files out of the lint set.
+    generated: strict
+    rules:
+      # Table-driven cases and fixture setup naturally repeat and branch.
+      # Correctness checks still apply to tests.
+      - path: '_test\.go$'
+        linters:
+          - dupl
+          - cyclop
+          - gocognit
+
+formatters:
+  enable:
+    - gofumpt
+    - goimports
+  exclusions:
+    generated: strict
+
+issues:
+  # Show the full backlog instead of truncating repeated findings.
+  max-issues-per-linter: 0
+  max-same-issues: 0
